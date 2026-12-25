@@ -86,7 +86,8 @@ button{transition:transform .12s,background .2s}button:active:not(:disabled){tra
 #lens::after{opacity:var(--up);background:linear-gradient(165deg,#ffffffcc,#ffffff26 45%,#ffffff1a 65%,#ffffff99);border:1px solid #ffffffe6;box-shadow:inset 4px 0 8px #ffb0474d,inset -4px 0 8px #f47b204d,inset 0 -4px 9px #ffc56b40,inset 0 2px 4px #fff,0 8px 22px #8a3a0540}
 .glass button{will-change:transform}
 .glass button.on{transition:color .2s}
-.glass{width:min(calc(100% - 64px),320px);padding:5px 7px;gap:6px}
+.glass{width:min(calc(100% - 40px),370px);padding:5px 7px;gap:4px;grid-template-columns:1fr 1fr 1fr}
+#badge{position:absolute;top:0;right:calc(50% - 22px);min-width:16px;height:16px;border-radius:99px;background:#c62d14;color:#fff;font-size:.65rem;line-height:16px;padding:0 4px;box-sizing:border-box}
 .glass button{font-size:.72rem;padding:3px 4px}
 .glass button span{font-size:1.05rem;height:20px;line-height:20px}
 .glass button svg{width:18px;height:18px;vertical-align:middle}
@@ -180,6 +181,41 @@ body{padding-bottom:200px}
 .cbox .row #pyclose{flex:none}
 #pyf{max-height:88dvh;overflow:auto;border:0}
 .over{color:var(--bad);font-weight:600}
+/* bottom bar sized like the iPhone Phone app: 62px capsule, round + beside it */
+:root{--barW:min(calc(100% - 42px),440px);--barB:max(12px,calc(env(safe-area-inset-bottom,0px) - 13px))}
+.glass{left:calc(50% - var(--barW) / 2);transform:none;bottom:var(--barB);width:calc(var(--barW) - 70px);height:62px;padding:3px;gap:0}
+.glass button{height:54px;padding:0;align-content:center;gap:2px;font-size:.66rem;font-weight:600;line-height:1.1;min-width:0}
+.glass button span{height:26px;line-height:26px}
+.glass button svg{width:26px;height:26px;fill:currentColor}
+#lens{left:3px;top:3px;bottom:3px}
+#lens::before{background:#43240f17}.dark #lens::before{background:#ffffff24}
+#badge{top:2px;right:calc(50% - 24px);min-width:19px;height:19px;line-height:19px;font-size:.72rem;background:#ff3b30}
+.fab.float{left:calc(50% + var(--barW) / 2 - 62px);right:auto;bottom:var(--barB);width:62px;height:62px;font-size:2.4rem}
+#cbtn{left:calc(50% + var(--barW) / 2 - 55px);right:auto;bottom:calc(var(--barB) + 74px)}
+#msg{bottom:calc(var(--barB) + 74px)}
+/* iPhone date fields are wider than their box and let the form slide sideways */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;min-height:46px}
+input[type=date]::-webkit-date-and-time-value{margin:0;min-height:1.5em;text-align:left}
+.sb,.cbox{grid-template-columns:minmax(0,1fr);overflow-x:hidden}
+.sb{touch-action:pan-y;overscroll-behavior:contain}
+.two>*{min-width:0}
+#ptr{position:fixed;z-index:30;left:calc(50% - 19px);top:calc(env(safe-area-inset-top,0px) + 4px);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 4px 14px #0003;font-size:1.4rem;line-height:1;opacity:0;pointer-events:none;transform:translateY(-60px)}
+#ptr.back{transition:transform .25s,opacity .25s}
+#ptr.spin span{animation:turn .7s linear infinite!important}
+#ptr span{display:block}
+@keyframes turn{to{transform:rotate(360deg)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{font-size:1.6rem}
+#talert{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 4px 14px #8a3a0526}
+#talert span{display:grid}#talert svg{width:24px;height:24px;fill:currentColor}
+#talert #badge{top:-4px;right:-4px}
+/* clear glass like iOS: little tint, bright rim, content shows through */
+.glass,#talert,#cbtn,.dark .glass{background:linear-gradient(180deg,#ffffff42,#ffffff0f 45%,#ffffff24),color-mix(in srgb,var(--card) calc((1 - var(--g)) * 60%),transparent);border:1px solid #ffffff8c;box-shadow:inset 1.5px 1.5px 1px #ffffffd9,inset -1.5px -1.5px 1px #ffffffa6,inset 0 0 14px #ffffff59,0 0 0 .5px #43240f1f,0 10px 28px #43240f2e}
+.dark .glass,.dark #talert,.dark #cbtn{background:linear-gradient(180deg,#ffffff1a,#ffffff05 45%,#ffffff0d),color-mix(in srgb,#141414 calc((1 - var(--g)) * 90%),transparent);border-color:#ffffff2e;box-shadow:inset 1px 1px 1px #ffffff59,inset -1px -1px 1px #ffffff38,inset 0 0 12px #ffffff14,0 10px 28px #000a}
+#lens::before{background:#43240f14;box-shadow:inset 0 0 0 .5px #ffffff99}.dark #lens::before{background:#ffffff1f;box-shadow:inset 0 0 0 .5px #ffffff30}
+/* iPhone app on iOS 26: the phone draws the bar and + button itself */
+.nativebar .glass,.nativebar #add{display:none}
+.nativebar #cbtn{bottom:calc(env(safe-area-inset-bottom,0px) + 82px);right:28px;left:auto}
+.nativebar #msg{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)}
 </style>
 </head>
 <body>
@@ -194,10 +230,12 @@ body{padding-bottom:200px}
 <button class="pri" id="lgo" hidden>Unlock</button>
 <div class="row"><button type="button" class="link" id="forgot" hidden>Forgot PIN?</button><button type="button" class="link" id="lback" hidden>Cancel</button></div>
 </form></div>
+<div id="ptr" aria-hidden="true"><span>↻</span></div>
 <main inert>
 <div id="dash" style="display:grid;gap:16px">
+<div class="top"><h2>My Loans</h2><button type="button" id="talert" aria-label="Notifications"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5c0 5-2 7-2.5 7.8-.3.6.1 1.2.8 1.2h16.4c.7 0 1.1-.6.8-1.2-.5-.8-2.5-2.8-2.5-7.8A6.5 6.5 0 0 0 12 2zM9.3 19a2.8 2.8 0 0 0 5.4 0z"/></svg></span><b id="badge" hidden></b></button></div>
 <header><p id="hello" hidden></p><h1>Total loan balance</h1><div class="big" id="total" role="button" tabindex="0" aria-label="Show or hide total balance">₹••••</div><p style="font-size:.85rem">Tap the amount to see it</p><div class="track"><i id="bar"></i></div><p id="pct"></p><p class="due" id="sum"></p></header>
-<section class="card" id="upc" hidden><h2>Notifications</h2><div id="ulist" style="display:grid;gap:8px"></div></section>
+
 <input type="search" id="q" class="srch" placeholder="🔍 Search loans (name, purpose)" aria-label="Search loans" hidden>
 <p class="mute" id="qnone" role="status" hidden>No loan found with that name.</p>
 <section id="whoBox" style="display:grid;gap:10px" hidden><h2>Borrowed from</h2><p class="mute">Tap a name to see all details.</p><div id="who" style="display:grid;gap:8px"></div></section>
@@ -205,6 +243,7 @@ body{padding-bottom:200px}
 <div id="list" style="display:grid;gap:14px"></div>
 </div>
 <section class="card" id="hist" aria-labelledby="ht" hidden><h2 id="ht">Payment history</h2><div class="row"><button type="button" id="hshare" hidden>Share history ↗</button></div><input type="search" id="hq" class="srch" placeholder="🔍 Search history (name, date)" aria-label="Search history" hidden><p class="mute" id="hnone" role="status" hidden>Nothing found.</p><div id="hlist" style="display:grid;gap:8px"></div></section>
+<section class="card" id="alert" aria-labelledby="alh" hidden><div class="phead"><button type="button" id="aback" aria-label="Back">‹ Back</button><h2 id="alh">Notifications</h2></div><p class="mute" id="unone">No notifications yet. Due EMIs and added interest will show here.</p><div id="ulist" style="display:grid;gap:8px"></div></section>
 <div id="prof" style="display:grid;gap:16px" hidden>
 <section class="card who5"><div id="ava" aria-hidden="true">🙂</div><h2 id="pshow">Your profile</h2>
 <div class="stats"><div><b id="s1">0</b><span>Active loans</span></div><div><b id="s2">0</b><span>Paid / closed</span></div><div><b id="s3">0</b><span>Payments</span></div></div></section>
@@ -288,9 +327,9 @@ body{padding-bottom:200px}
 <button class="pri">Save payment</button></form></dialog>
 <nav class="glass" inert>
 <i id="lens" aria-hidden="true"></i>
-<button type="button" id="tdash" aria-current="page"><span aria-hidden="true">▦</span>Dashboard</button>
-<button type="button" id="thist"><span aria-hidden="true">↺</span>History</button>
-<button type="button" id="tprof"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></span>Profile</button>
+<button type="button" id="tdash" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3h5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm11 0h5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm0 9h5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM4 16h5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/></svg></span>Dashboard</button>
+<button type="button" id="thist"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 5v5.6l4.3 2.6 1-1.7-3.3-2V7z"/></svg></span>History</button>
+<button type="button" id="tprof"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 4a3.4 3.4 0 1 0 0 6.8A3.4 3.4 0 0 0 12 6zm0 8.5c-2.7 0-4.9 1.3-6 3.200a8 8 0 0 0 12 0c-1.100-1.900-3.300-3.200-6-3.200z"/></svg></span>Profile</button>
 </nav>
 </main>
 <script>
@@ -428,11 +467,13 @@ function upcoming(){
  }
  rows.sort((a,b)=>a.days-b.days);
  const added=loans.filter(l=>l.balance>0).flatMap(l=>(l.paid||[]).filter(p=>p.kind&&Date.now()-p.at<7*864e5).map(p=>({l,p})));
- $('upc').hidden=!rows.length&&!added.length;
+ const soon=loans.filter(l=>l.balance>0&&comp(l)&&l.rate&&(l.taken||l.start)).map(l=>{const from=l.taken||l.start;return {l,d:due(from,elapsed(from)+1)}}).filter(x=>x.d-today<=45*864e5).sort((a,b)=>a.d-b.d);
+ const count=rows.length+added.length;$('badge').hidden=!count;$('badge').textContent=count;
+ $('unone').hidden=!!(count+soon.length);
  $('ulist').replaceChildren(...rows.map(({l,d,days})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');
   const when=typeOf(l)==='week'?'This week':days<0?'Overdue by '+(-days)+(days===-1?' day':' days'):days===0?'Due today':days===1?'Due tomorrow':'Due in '+days+' days';
   t.append(el('div',days<0?'over':'mute',when+(typeOf(l)==='week'?'':' · '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}))));
-  e.append(t,el('b',days<0?'over':'',rs(Math.min(l.emi,l.balance+intOf(l)))));return e}),...added.map(({l,p})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');t.append(el('div','mute','Interest added · '+day_(p.at)));e.append(t,el('b','','+'+rs(p.interest)));return e}));
+  e.append(t,el('b',days<0?'over':'',rs(Math.min(l.emi,l.balance+intOf(l)))));return e}),...added.map(({l,p})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');t.append(el('div','mute','Interest added · '+day_(p.at)));e.append(t,el('b','','+'+rs(p.interest)));return e}),...soon.map(({l,d})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');t.append(el('div','mute','Next interest · '+day_(d)));e.append(t,el('b','','+'+rs(Math.round(l.balance*l.rate/1200))));return e}));
 }
 let payId=null;
 function payFields(){const l=loans.find(x=>x.id===payId);if(!l)return;const x=$('pykind').value==='extra';
@@ -534,8 +575,8 @@ function preview(){
 function fields(){const t=$('type').value,e=t==='month'||t==='week';
  $('emiL').hidden=!e;$('emi').required=e;$('dayL').hidden=t!=='month';document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
  const c=$('comp').checked;$('startL').hidden=true;$('rate').required=$('taken').required=c;preview()}
-function tab(n){for(const [v,t] of [['dash','tdash'],['hist','thist'],['prof','tprof'],['person']]){$(v).hidden=v!==n;if(t)$(t).toggleAttribute('aria-current',v===n||(v==='dash'&&n==='person'))}
- $('add').hidden=$('cbtn').hidden=n==='prof';if(n==='prof')fillProfile();scrollTo(0,0);enter($(n));$('msg').textContent='';moveTo({dash:0,hist:1,prof:2,person:0}[n])}
+function tab(n){for(const [v,t] of [['dash','tdash'],['hist','thist'],['alert'],['prof','tprof'],['person']]){$(v).hidden=v!==n;if(t)$(t).toggleAttribute('aria-current',v===n||(v==='dash'&&(n==='person'||n==='alert')))}
+ $('cbtn').hidden=n==='prof'||n==='alert';if(n==='prof')fillProfile();scrollTo(0,0);enter($(n));$('msg').textContent='';moveTo({dash:0,hist:1,alert:0,prof:2,person:0}[n])}
 function fillProfile(){$('pname').value=prefs.name||'';$('income').value=prefs.income||'';$('pmsg').textContent=''}
 function applyPrefs(){
  still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;document.documentElement.classList.toggle('still',still);
@@ -550,7 +591,8 @@ function applyPrefs(){
  $('repin').hidden=!lockOn();
  $('sglass').disabled=$('psave').disabled=$('sdark').disabled=$('sanim').disabled=busy||!db;
 }
-function setGlass(v){document.documentElement.style.setProperty('--g',v/100);$('sglass').value=v;$('gval').textContent=v+'%'}
+function setGlass(v){document.documentElement.style.setProperty('--g',v/100);
+ const f='blur('+(1+v/100*7)+'px) saturate('+Math.round(100+v*1.4)+'%)';for(const e of document.querySelectorAll('.glass,#talert,#cbtn')){e.style.backdropFilter=f;e.style.webkitBackdropFilter=f}$('sglass').value=v;$('gval').textContent=v+'%'}
 const savePrefs=c=>put('settings',{...prefs,...c});
 function history_(){
  $('hshare').hidden=$('hq').hidden=!loans.some(l=>(l.paid||[]).length);
@@ -840,8 +882,44 @@ $('ics').onclick=async()=>{const say=t=>$('icsmsg').textContent=t;if(!ready)retu
  if(!dl)return say('Downloads are not available here. Open the page in the Claude app.');
  try{await dl.save({filename:'loan-reminders.ics',data});say('File ready. Open it and choose Add All to Calendar.')}catch{say('Reminder file was not saved. Please try again.')}
 };
+// pull down at the top of a screen to refresh; the app stays unlocked
+let pullX=0,pullY=null,pull=0,spinning=false;
+const ptr=$('ptr');
+function ptrAt(d){ptr.style.transform='translateY('+(d-60)+'px)';ptr.style.opacity=Math.min(1,d/60);ptr.firstChild.style.transform='rotate('+d*3+'deg)'}
+document.addEventListener('touchstart',e=>{
+ pull=0;pullY=null;
+ if(spinning||e.touches.length!==1||scrollY>0||!$('lock').hidden||e.target.closest('dialog,.glass,input,textarea'))return;
+ pullX=e.touches[0].clientX;pullY=e.touches[0].clientY;ptr.classList.remove('back');
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(pullY===null)return;
+ const dx=e.touches[0].clientX-pullX,dy=e.touches[0].clientY-pullY;
+ if(scrollY>0||(!pull&&Math.abs(dx)>Math.abs(dy))){pullY=null;pull=0;return ptrAt(0)}
+ pull=Math.max(0,Math.min(90,dy*.5));ptrAt(pull);
+},{passive:true});
+function endPull(e){
+ if(pullY===null)return;pullY=null;ptr.classList.add('back');
+ if(e.type==='touchcancel'||pull<60){pull=0;return ptrAt(0)}
+ pull=0;spinning=true;ptrAt(70);ptr.firstChild.style.transform='';ptr.classList.add('spin');
+ applied.clear();accrue();render();
+ setTimeout(()=>{spinning=false;ptr.classList.remove('spin');ptrAt(0);if(!$('dash').hidden)enter($('dash'))},700);
+}
+document.addEventListener('touchend',endPull);document.addEventListener('touchcancel',endPull);
+// tell the phone's own tab bar what to show
+if(window.nativeBar){
+ document.documentElement.classList.add('nativebar');
+ let sent='',queued=false;
+ const send=()=>{queued=false;
+  const state={tab:!$('hist').hidden?1:!$('prof').hidden?2:0,hidden:!$('lock').hidden||!!document.querySelector('dialog[open]'),dark:document.documentElement.classList.contains('dark')};
+  const text=JSON.stringify(state);if(text===sent)return;sent=text;window.webkit.messageHandlers.bar.postMessage(state)};
+ new MutationObserver(()=>{if(!queued){queued=true;setTimeout(send)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','open','class']});
+ window.nativeTab=i=>{sent='';$(['tdash','thist','tprof'][i]).click();send()};
+ send();
+}
 $('tdash').onclick=()=>tab('dash');
 $('thist').onclick=()=>{history_();tab('hist')};
+$('talert').onclick=()=>{upcoming();tab('alert')};
+$('aback').onclick=()=>tab('dash');
 $('tprof').onclick=()=>tab('prof');
 $('pf').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;const ok=await savePrefs({name:$('pname').value.trim(),income:+$('income').value||0});$('pmsg').textContent=ok?'Saved ✓':'Could not save. Please try again.'};
 $('sdark').onchange=()=>{document.documentElement.classList.toggle('dark',$('sdark').checked);savePrefs({dark:$('sdark').checked})};
